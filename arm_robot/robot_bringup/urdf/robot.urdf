@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot name="robot">
+  <!-- Giữ nguyên các khớp cố định từ file của bạn -->
+  <joint name="b2_FixedJoint" type="fixed">
+    <origin xyz="-0.0001500015 0.08949999 0.014999998" rpy="3.1415925 0. -3.1415927"/>
+    <parent link="b2"/>
+    <child link="b1"/>
+  </joint>
+  <joint name="f2_FixedJoint" type="fixed">
+    <origin xyz="0.03625 -0.019882408 -0.015" rpy="-3.1415927 0. 1.5707964"/>
+    <parent link="f2"/>
+    <child link="f1"/>
+  </joint>
+
+  <!-- Khớp xoay chính -->
+  <joint name="joint0" type="revolute">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="mb1"/>
+    <child link="b2"/>
+    <axis xyz="0. 1. 0."/> <!-- Đúng chiều -->
+    <limit lower="-1.5707963" upper="1.5707963" effort="10000000." velocity="0."/>
+  </joint>
+
+  <joint name="joint1" type="revolute">
+    <origin xyz="0. 0. 0.04" rpy="0. 0. 0."/>
+    <parent link="b1"/>
+    <child link="m1"/>
+    <axis xyz="0. 0. -1."/> <!-- ĐÃ ĐẢO CHIỀU -->
+    <limit lower="-1.5707963" upper="1.5707963" effort="10000000." velocity="0."/>
+  </joint>
+
+  <joint name="joint2" type="revolute">
+    <origin xyz="-0.0000324102 0.09000001 0." rpy="0. -0. 1.5707964"/>
+    <parent link="m1"/>
+    <child link="f2"/>
+    <axis xyz="0. 0. -1."/> <!-- ĐÃ ĐẢO CHIỀU -->
+    <limit lower="-1.5707963" upper="1.5707963" effort="10000000." velocity="0."/>
+  </joint>
+
+  <joint name="joint3" type="revolute">
+    <origin xyz="0.0375 -0.08238241 -0.021122341" rpy="0. 0. 1.5707964"/>
+    <parent link="f2"/>
+    <child link="g1"/>
+    <axis xyz="0. 0. 1."/> <!-- Đúng chiều -->
+    <limit lower="-1.5707963" upper="1.5707963" effort="10000000." velocity="0."/>
+  </joint>
+
+  <!-- Gripper -->
+  <joint name="left_finger" type="prismatic">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="g1"/>
+    <child link="g3"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="-0.01" upper="0." effort="10000000." velocity="0."/>
+  </joint>
+  
+  <joint name="right_finger" type="prismatic">
+    <origin xyz="0. 0. 0." rpy="0. 0. 0."/>
+    <parent link="g1"/>
+    <child link="g4"/>
+    <axis xyz="0. 0. 1."/>
+    <limit lower="0." upper="0.01" effort="0." velocity="0."/>
+  </joint>
+
+  <joint name="m2_FixedJoint" type="fixed">
+    <origin xyz="-0.0000324097 0.09000001 -0.019999998" rpy="0. -0. 1.5707964"/>
+    <parent link="m1"/>
+    <child link="m2"/>
+  </joint>
+
+  <joint name="root_joint" type="fixed">
+    <origin xyz="-0.0002 0.0025 -0.013" rpy="1.5707964 0. 3.1415927"/>
+    <parent link="robot"/>
+    <child link="mb1"/>
+  </joint>
+  
+  <joint name="camera_joint" type="fixed">
+    <origin xyz="0.433 0.026 0.209" rpy="0.000 0.439 3.140"/>
+    <parent link="robot"/>
+    <child link="camera_link"/>
+  </joint>
+
+  <!-- LINKS (Giữ nguyên Visual/Collision/Mesh/Origin từ file bạn gửi) -->
+  <link name="b1">
+    <visual>
+      <origin xyz="0.19 0. 0.20" rpy="0. 0. 0."/>
+      <geometry><mesh filename="package://robot_bringup/meshes/b1_mesh.obj" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+  </link>
+  <link name="b2">
+    <visual>
+      <origin xyz="-0.19015 0.0895 -0.185" rpy="3.1415927 0. -3.1415927"/>
+      <geometry><mesh filename="package://robot_bringup/meshes/b2_mesh.obj" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+  </link>
+  <link name="f1">
+    <visual>
+      <origin xyz="0.12 -0.035 0.19" rpy="0. 0. 0."/>
+      <geometry><mesh filename="package://robot_bringup/meshes/f1_mesh.obj" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+  </link>
+  <link name="f2">
+    <visual>
+      <origin xyz="0.0012499962 0.10011759 -0.205" rpy="3.1415927 0. 1.5707964"/>
+      <geometry><mesh filename="package://robot_bringup/meshes/f2_mesh.obj" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+  </link>
+  <link name="g1">
+    <visual>
+      <origin xyz="0.1825 -0.035 0.18" rpy="0. 0. 0."/>
+      <geometry><mesh filename="package://robot_bringup/meshes/g1_mesh.obj" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+  </link>
+  <link name="g3">
+    <visual>
+      <origin xyz="0.17991591 -0.035000114 0.18852669" rpy="0. 0. 0."/>
+      <geometry><mesh filename="package://robot_bringup/meshes/g3_mesh.obj" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+  </link>
+  <link name="g4">
+    <visual>
+      <origin xyz="0.17972572 -0.034679237 0.17119058" rpy="0. 0. 0."/>
+      <geometry><mesh filename="package://robot_bringup/meshes/g4_mesh.obj" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+  </link>
+  <link name="m1">
+    <visual>
+      <origin xyz="-0.0000324071 0.19 0.16" rpy="0. -0. 1.5707964"/>
+      <geometry><mesh filename="package://robot_bringup/meshes/m1_mesh.obj" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+  </link>
+  <link name="m2">
+    <visual>
+      <origin xyz="0.1 0. 0.18" rpy="0. 0. 0."/>
+      <geometry><mesh filename="package://robot_bringup/meshes/m2_mesh.obj" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+  </link>
+  <link name="mb1">
+    <visual>
+      <origin xyz="0.19 0.09 0.18" rpy="0. 0. 0."/>
+      <geometry><mesh filename="package://robot_bringup/meshes/mb1_mesh.obj" scale="0.001 0.001 0.001"/></geometry>
+    </visual>
+  </link>
+  <link name="camera_link">
+    <visual>
+      <geometry><box size="0.02 0.09 0.02"/></geometry>
+      <material name="blue"><color rgba="0.0 0.0 1.0 1.0"/></material>
+    </visual>
+  </link>
+  <link name="robot"/>
+</robot>
